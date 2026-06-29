@@ -1,0 +1,9 @@
+customtkinter==5.2.2
+gspread==6.1.4
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+python-barcode==0.15.1
+Pillow==10.4.0
+opencv-python==4.10.0.84
+pyzbar==0.1.9
+reportlab==4.2.5
