@@ -103,6 +103,25 @@ On first launch (the connect screen):
 
 ---
 
+## 5. Build a standalone .exe (optional)
+
+To create a single Windows executable you can share (no Python needed on the
+target machine):
+
+```powershell
+pip install pyinstaller
+pyinstaller --noconfirm --clean TikTokBarcodes.spec
+```
+
+The build appears at `dist/TikTokBarcodes.exe`. To run it:
+
+1. Put `dist/TikTokBarcodes.exe` in a folder of its own.
+2. Place your **`credentials.json`** next to the `.exe`.
+3. Double-click the `.exe`. It creates `settings.json`, `token.json`, and an
+   `output/` folder in that same folder on first use.
+
+---
+
 ## Files
 
 | File | Purpose |
@@ -113,6 +132,8 @@ On first launch (the connect screen):
 | `app/scanner.py` | Webcam + USB/manual scan input |
 | `app/session.py` | Scan session: sale counter + sheet rollover |
 | `app/config.py` | Local settings persistence |
+| `run.py` | Entry script used to build the .exe |
+| `TikTokBarcodes.spec` | PyInstaller build config |
 | `settings.json` | Saved spreadsheet URL / preferences (auto-created) |
 | `credentials.json` | Your Google OAuth client (you provide) |
 | `token.json` | Cached sign-in (auto-created) |

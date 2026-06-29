@@ -84,7 +84,9 @@ class ScanSession:
             rolled = False
             next_sale = self.current_sale + 1
 
-            if next_sale > self.max_per_sheet:
+            # Skip over any full sheets (the starting sheet and any already-full
+            # tabs to its right) until we find one with room, or run out.
+            while next_sale > self.max_per_sheet:
                 flush()
                 next_title = self.client.next_worksheet_title(self.current_sheet)
                 if next_title is None:
@@ -96,11 +98,14 @@ class ScanSession:
                             f"'{self.current_sheet}' is full and there is no "
                             f"next tab. Add more day sheets to continue."),
                     ))
-                    continue
+                    break
                 self.current_sheet = next_title
                 self.current_sale = self.client.get_max_sale_number(next_title)
                 next_sale = self.current_sale + 1
                 rolled = True
+
+            if all_full:
+                continue
 
             if pending_start is None:
                 pending_start = next_sale
